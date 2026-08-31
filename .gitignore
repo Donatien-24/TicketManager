@@ -1,0 +1,20 @@
+# Backend - Java / Maven
+backend/target/
+backend/.mvn/
+backend/*.log
+backend/hs_err_pid*.log
+backend/replay_pid*.log
+
+# Frontend - Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Variables d'environnement (ne jamais pousser de vrais secrets)
+.env
+**/application.properties
