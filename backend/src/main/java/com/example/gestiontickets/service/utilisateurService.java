@@ -7,6 +7,9 @@ import com.example.gestiontickets.entity.Departement;
 import com.example.gestiontickets.entity.Utilisateur;
 import com.example.gestiontickets.repository.DepartementRepository;
 import com.example.gestiontickets.repository.utilisateurRepository;
+
+import jakarta.transaction.Transactional;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +31,6 @@ public class utilisateurService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    @Autowired
     private static final String CARACTERES = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
 
     @Autowired
@@ -72,6 +74,7 @@ public class utilisateurService {
         return sb.toString();
     }
 
+    @Transactional
     public UtilisateurCreationResultDTO createUtilisateur(UtilisateurCreateDTO dto) {
 
         Departement departement = departementRepository.findById(dto.getIdDepartement())
