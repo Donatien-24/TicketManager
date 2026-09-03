@@ -59,20 +59,10 @@ function UtilisateurCreate() {
     return (
       <div className="gt-form-card">
         <h2 style={{ marginBottom: '30px', color: '#02363a' }}>Compte créé avec succès</h2>
-        <p style={{ color: 'var(--ink-muted)', fontSize: '14px', marginBottom: '18px' }}>
-          Un email contenant le mot de passe temporaire a été envoyé à {resultat.utilisateur.emailUtilisateur}.
-          Il lui sera demandé de le changer dès sa première connexion.
+        <p style={{ color: 'var(--ink-muted)', fontSize: '14px', marginBottom: '20px' }}>
+          Un email contenant les identifiants de connexion a été envoyé à {resultat.utilisateur.emailUtilisateur}.
+          {resultat.utilisateur.prenomUtilisateur} devra définir un nouveau mot de passe dès sa première connexion.
         </p>
-
-        <div style={{
-          background: 'var(--slate-soft)', border: '1px dashed var(--border)', borderRadius: '8px',
-          padding: '16px', textAlign: 'center', marginBottom: '20px',
-        }}>
-          <div style={{ fontSize: '12px', color: 'var(--ink-muted)', marginBottom: '6px' }}>Mot de passe temporaire</div>
-          <div style={{ fontFamily: 'monospace', fontSize: '20px', fontWeight: 700, letterSpacing: '0.05em' }}>
-            {resultat.motDePasseTemporaire}
-          </div>
-        </div>
 
         <button onClick={() => navigate('/utilisateurs')} className="gt-btn gt-btn-primary gt-btn-block">
           Terminer

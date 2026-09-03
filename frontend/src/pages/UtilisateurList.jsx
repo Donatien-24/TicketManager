@@ -15,7 +15,10 @@ function UtilisateurList() {
     const fetchUtilisateurs = async () => {
       try {
         const data = await getAllUtilisateurs();
-        setUtilisateurs(data);
+        const trie = [...data].sort((a, b) =>
+          a.nomUtlisateur.localeCompare(b.nomUtlisateur, 'fr', { sensitivity: 'base' })
+        );
+        setUtilisateurs(trie);
       } catch (err) {
         console.error(err);
         setErreur('Impossible de charger les utilisateurs');

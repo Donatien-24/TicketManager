@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment,useEffect, useState } from 'react';
 import {
   AreaChart, Area, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, PieChart, Pie, Cell,
@@ -42,7 +42,8 @@ function pctChange(values) {
   const half = Math.floor(values.length / 2);
   const first = values.slice(0, half).reduce((a, b) => a + b, 0);
   const second = values.slice(half).reduce((a, b) => a + b, 0);
-  if (first === 0) return second > 0 ? 100 : 0;
+  if (first === 0 && second === 0) return null; // pas assez de données
+  if (first === 0) return 100;
   return Math.round(((second - first) / first) * 100);
 }
 
@@ -78,9 +79,11 @@ function StatCardTrend({ label, value, trend, color, Icon }) {
           <div style={{ fontSize: '12px', color: 'var(--ink-muted)', marginBottom: 4 }}>{label}</div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
             <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 800, fontSize: '22px' }}>{value}</span>
-            <span style={{ fontSize: '11px', fontWeight: 700, color: hausse ? '#1B8A4A' : 'var(--red)' }}>
-              {hausse ? '+' : ''}{variation}%
-            </span>
+            {variation !== null && (
+              <span style={{ fontSize: '11px', fontWeight: 700, color: hausse ? '#1B8A4A' : 'var(--red)' }}>
+                {hausse ? '+' : ''}{variation}%
+              </span>
+            )}
           </div>
         </div>
         <span style={{
@@ -269,24 +272,39 @@ function Analyse() {
               <span key={p} style={{ fontSize: '11px', color: 'var(--ink-muted)', textAlign: 'center' }}>{PRIORITE_LABEL[p]}</span>
             ))}
             {categories.map(([cat], rowIdx) => (
-              <>
-                <span key={`${cat}-label`} style={{ fontSize: '12px', color: 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{cat}</span>
+              <Fragment key={cat}>
+                <span
+                  style={{
+                    fontSize: '12px',
+                    color: 'var(--ink)',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {cat}
+                </span>
+
                 {matrice[rowIdx].map((val, colIdx) => (
                   <div
                     key={`${cat}-${colIdx}`}
                     title={`${val} ticket${val > 1 ? 's' : ''}`}
                     style={{
-                      height: 30, borderRadius: 6,
+                      height: 30,
+                      borderRadius: 6,
                       background: `rgba(59,111,224,${0.08 + 0.7 * (val / maxCell)})`,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontSize: '11px', fontWeight: 700,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '11px',
+                      fontWeight: 700,
                       color: val / maxCell > 0.5 ? 'white' : 'var(--ink)',
                     }}
                   >
                     {val > 0 ? val : ''}
                   </div>
                 ))}
-              </>
+              </Fragment>
             ))}
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--ink-muted)', marginTop: '10px' }}>

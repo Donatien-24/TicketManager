@@ -39,6 +39,8 @@ function TicketList() {
     return matchRecherche && matchStatut && matchPriorite;
   });
 
+  const tousRecents = [...ticketsFiltres].sort((a, b) => new Date(b.dateCreation) - new Date(a.dateCreation));
+
   return (
     <div style={{ padding: '20px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -108,7 +110,7 @@ function TicketList() {
             </tr>
           </thead>
           <tbody>
-            {ticketsFiltres.map((ticket) => (
+            {tousRecents.map((ticket) => (
               <tr
                 key={ticket.idTicket}
                 onClick={() => navigate(`/tickets/${ticket.idTicket}`)}

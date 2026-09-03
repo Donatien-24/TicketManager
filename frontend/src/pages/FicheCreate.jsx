@@ -37,7 +37,7 @@ function FicheCreate() {
         idCategorie: Number(idCategorie),
         idAuteur: utilisateur.idUtilisateur,
       });
-      navigate('/fiches');
+      navigate('/base-connaissances');
     } catch (err) {
       console.error(err);
       if (err.response?.data?.errors) {

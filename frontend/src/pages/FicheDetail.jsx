@@ -25,7 +25,7 @@ function FicheDetail() {
     if (!window.confirm('Supprimer cette fiche ?')) return;
     try {
       await deleteFiche(id);
-      navigate('/fiches');
+      navigate('/base-connaissances');
     } catch (err) {
       console.error(err);
       setErreur('Erreur lors de la suppression');
