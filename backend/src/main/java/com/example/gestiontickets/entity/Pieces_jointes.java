@@ -6,10 +6,10 @@ import jakarta.persistence.*;
 @Table(name = "pieces_jointes")
 public class Pieces_jointes {
 
-    //** déclaration des atttributs */
+    // ** déclaration des atttributs */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int idPiece;
+    private Long idPiece;
 
     private String nomFichier;
     private String cheminFichier;
@@ -19,23 +19,23 @@ public class Pieces_jointes {
     @JoinColumn(name = "id_ticket", nullable = false)
     private Ticket ticket;
 
-    //** constructeur */
+    // ** constructeur */
     public Pieces_jointes() {
 
     }
 
-    //** getters et setters */
-    public int getIdPiece() {
+    // ** getters et setters */
+    public Long getIdPiece() {
 
         return idPiece;
     }
 
-    public void setIdPiece(int idPiece) {
+    public void setIdPiece(Long idPiece) {
 
         this.idPiece = idPiece;
     }
 
-    public String getNomFichier(){
+    public String getNomFichier() {
 
         return nomFichier;
     }
@@ -63,5 +63,9 @@ public class Pieces_jointes {
     public void setTailleFichier(int tailleFichier) {
 
         this.tailleFichier = tailleFichier;
+    }
+
+    public void setTicket(Ticket ticket) {
+
     }
 }
