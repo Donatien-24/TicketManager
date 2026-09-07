@@ -3,8 +3,10 @@ import { getTicketsNonAssignes, assignerTicket } from '../api/ticketApi';
 import { getAllUtilisateurs } from '../api/utilisateurApi';
 import { getUtilisateurConnecte } from '../api/authApi';
 import ConfirmDialog from '../components/ConfirmDialog';
+import { useToast } from '../context/ToastContext';
 
 function TicketsNonAssignes() {
+  const { showToast } = useToast();
   const [tickets, setTickets] = useState([]);
   const [utilisateurs, setUtilisateurs] = useState([]);
   const [erreur, setErreur] = useState('');
@@ -43,8 +45,10 @@ function TicketsNonAssignes() {
       await assignerTicket(confirmation.idTicket, confirmation.idUtilisateur, utilisateur.idUtilisateur);
       setTickets((prev) => prev.filter((t) => t.idTicket !== confirmation.idTicket));
       setConfirmation(null);
+      showToast('Assignation confirmée');
     } catch (err) {
       console.error(err);
+      showToast("Erreur lors de l'assignation", 'error');
       setErreur(err.response?.data?.message || "Erreur lors de l'assignation");
       setConfirmation(null);
     }

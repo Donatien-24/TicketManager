@@ -5,8 +5,10 @@ import { getAllCategories } from '../api/categorieApi';
 import ConfirmDialog from '../components/ConfirmDialog';
 import { desassignerTicket } from '../api/ticketApi';
 import { getUtilisateurConnecte } from '../api/authApi';
+import { useToast } from '../context/ToastContext';
 
 function TicketDetail() {
+  const { showToast } = useToast();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -55,12 +57,12 @@ function TicketDetail() {
         idCategorie: idCategorie ? Number(idCategorie) : null,
       });
       setSucces(true);
-
+      showToast('Ticket mis à jour');
       const data = await getTicketById(id);
       setTicket(data);
     } catch (err) {
       console.error(err);
-      setErreur('Erreur lors de la mise à jour');
+      showToast('Erreur lors de la mise à jour', 'error');
     }
   };
 
@@ -69,10 +71,11 @@ function TicketDetail() {
 
     try {
       await deleteTicket(id);
+      showToast('Ticket supprimé');
       navigate('/tickets');
     } catch (err) {
       console.error(err);
-      setErreur('Erreur lors de la suppression');
+      showToast('Erreur lors de la suppression', 'error');
     }
   };
 

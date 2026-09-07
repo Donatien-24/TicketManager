@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { createTicket } from '../api/ticketApi';
 import { getAllCategories } from '../api/categorieApi';
 import { getUtilisateurConnecte } from '../api/authApi';
+import { useToast } from '../context/ToastContext';
 
 function TicketCreate() {
+  const { showToast } = useToast();
   const [descriptionTicket, setDescriptionTicket] = useState('');
   const [priorite, setPriorite] = useState('MOYENNE');
   const [idCategorie, setIdCategorie] = useState('');
@@ -38,7 +40,7 @@ function TicketCreate() {
         idCategorie: Number(idCategorie),
         idUtilisateurDeclarant: utilisateur.idUtilisateur,
       });
-
+      showToast('Ticket créé avec succès');
       navigate('/tickets');
     } catch (err) {
       console.error(err);
@@ -47,6 +49,7 @@ function TicketCreate() {
       } else if (err.response?.data?.message) {
         setErreur(err.response.data.message);
       } else {
+        showToast('Erreur lors de la création du ticket', 'error');
         setErreur('Erreur lors de la création du ticket');
       }
     }

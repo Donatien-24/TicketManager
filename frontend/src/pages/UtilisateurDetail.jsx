@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getUtilisateurById, updateUtilisateur, deleteUtilisateur, getAllDepartements } from '../api/utilisateurApi';
+import { useToast } from '../context/ToastContext';
+import { getUtilisateurConnecte } from '../api/authApi';
 
 function UtilisateurDetail() {
+  const utilisateurConnecte = getUtilisateurConnecte();
+  const estResponsable = utilisateurConnecte?.role === 'RESPONSABLE_IT';
+  const { showToast } = useToast();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -53,10 +58,11 @@ function UtilisateurDetail() {
         telUtilisateur,
         idDepartement: idDepartement ? Number(idDepartement) : null,
       });
+      showToast('Utilisateur mis à jour');
       setSucces(true);
     } catch (err) {
       console.error(err);
-      setErreur('Erreur lors de la mise à jour');
+      showToast('Erreur lors de la mise à jour', 'error');
     }
   };
 
@@ -65,10 +71,11 @@ function UtilisateurDetail() {
 
     try {
       await deleteUtilisateur(id);
+      showToast('Utilisateur supprimé');
       navigate('/utilisateurs');
     } catch (err) {
       console.error(err);
-      setErreur('Erreur lors de la suppression');
+      showToast('Erreur lors de la suppression', 'error');
     }
   };
 
@@ -89,6 +96,7 @@ function UtilisateurDetail() {
             value={role}
             onChange={(e) => setRole(e.target.value)}
             style={{ width: '100%', padding: '8px' }}
+            disabled={!estResponsable} 
           />
         </div>
 
@@ -99,6 +107,7 @@ function UtilisateurDetail() {
             value={nomUtlisateur}
             onChange={(e) => setNomUtlisateur(e.target.value)}
             style={{ width: '100%', padding: '8px' }}
+            disabled={!estResponsable}
           />
         </div>
 
@@ -109,6 +118,7 @@ function UtilisateurDetail() {
             value={prenomUtilisateur}
             onChange={(e) => setPrenomUtilisateur(e.target.value)}
             style={{ width: '100%', padding: '8px' }}
+            disabled={!estResponsable}
           />
         </div>
 
@@ -119,6 +129,7 @@ function UtilisateurDetail() {
             value={emailUtilisateur}
             onChange={(e) => setEmailUtilisateur(e.target.value)}
             style={{ width: '100%', padding: '8px' }}
+            disabled={!estResponsable}
           />
         </div>
 
@@ -129,6 +140,7 @@ function UtilisateurDetail() {
             value={telUtilisateur}
             onChange={(e) => setTelUtilisateur(e.target.value)}
             style={{ width: '100%', padding: '8px' }}
+            disabled={!estResponsable}
           />
         </div>
 
@@ -138,6 +150,7 @@ function UtilisateurDetail() {
             value={idDepartement}
             onChange={(e) => setIdDepartement(e.target.value)}
             style={{ width: '100%', padding: '8px' }}
+            disabled={!estResponsable}
           >
             <option value="">-- Ne pas changer --</option>
             {departements.map((dep) => (
@@ -148,10 +161,18 @@ function UtilisateurDetail() {
           </select>
         </div>
 
+        {estResponsable && (
         <div style={{ display: 'flex', gap: '10px', marginTop: '15px' }}>
-          <button type="submit" style={{ flex: 1, padding: '10px' }}>
+          <button type="submit" className="gt-btn gt-btn-primary" style={{ flex: 1 }}>
             Enregistrer
           </button>
+          <button type="button" onClick={handleDelete} className="gt-btn gt-btn-danger" style={{ flex: 1 }}>
+            Supprimer
+          </button>
+        </div>
+      )}
+
+        <div style={{ display: 'flex', gap: '10px', marginTop: '15px' }}>
           <button
             type="button"
             onClick={() => navigate('/utilisateurs')}
@@ -159,9 +180,6 @@ function UtilisateurDetail() {
             style={{ flex: 1, justifyContent: 'center' }}
           >
             Retour
-          </button>
-          <button type="button" onClick={handleDelete} className="gt-btn gt-btn-danger" style={{ flex: 1, justifyContent: 'center' }}>
-            Supprimer
           </button>
         </div>
       </form>

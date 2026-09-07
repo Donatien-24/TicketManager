@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { createFiche } from '../api/ficheApi';
 import { getAllCategories } from '../api/categorieApi';
 import { getUtilisateurConnecte } from '../api/authApi';
+import { useToast } from '../context/ToastContext';
 
 function FicheCreate() {
+  const { showToast } = useToast();
   const [titre, setTitre] = useState('');
   const [contenu, setContenu] = useState('');
   const [motsCles, setMotsCles] = useState('');
@@ -37,6 +39,7 @@ function FicheCreate() {
         idCategorie: Number(idCategorie),
         idAuteur: utilisateur.idUtilisateur,
       });
+      showToast('Fiche créée avec succès');
       navigate('/base-connaissances');
     } catch (err) {
       console.error(err);

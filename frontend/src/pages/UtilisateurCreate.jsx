@@ -2,14 +2,17 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { register, getAllDepartements } from '../api/utilisateurApi';
 import { rolesPour } from '../utils/roles';
+import { useToast } from '../context/ToastContext';
 
 function UtilisateurCreate() {
+  const { showToast } = useToast();
   const [role, setRole] = useState('');
   const [nomUtlisateur, setNomUtlisateur] = useState('');
   const [prenomUtilisateur, setPrenomUtilisateur] = useState('');
   const [emailUtilisateur, setEmailUtilisateur] = useState('');
   const [telUtilisateur, setTelUtilisateur] = useState('');
   const [idDepartement, setIdDepartement] = useState('');
+  const [chargement, setChargement] = useState(false);
 
   const [departements, setDepartements] = useState([]);
   const [erreur, setErreur] = useState('');
@@ -38,6 +41,7 @@ function UtilisateurCreate() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErreur('');
+    setChargement(true);
 
     try {
       const res = await register({
@@ -48,10 +52,13 @@ function UtilisateurCreate() {
         telUtilisateur,
         idDepartement: Number(idDepartement),
       });
+      showToast('Utilisateur créé');
       setResultat(res);
     } catch (err) {
       console.error(err);
-      setErreur("Erreur lors de la création de l'utilisateur");
+      showToast("Erreur lors de la création de l'utilisateur", 'error');
+    } finally {
+      setChargement(false);
     }
   };
 
@@ -124,8 +131,8 @@ function UtilisateurCreate() {
           </select>
         </div>
 
-        <button type="submit" className="gt-btn gt-btn-primary gt-btn-block">
-          Créer le compte
+        <button type="submit" className="gt-btn gt-btn-primary gt-btn-block" disabled={chargement}>
+          {chargement ? 'Création en cours...' : 'Créer le compte'}
         </button>
       </form>
     </div>

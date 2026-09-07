@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getFicheById, deleteFiche } from '../api/ficheApi';
+import { useToast } from '../context/ToastContext';
 
 function FicheDetail() {
+  const { showToast } = useToast();
   const { id } = useParams();
   const navigate = useNavigate();
   const [fiche, setFiche] = useState(null);
@@ -25,10 +27,11 @@ function FicheDetail() {
     if (!window.confirm('Supprimer cette fiche ?')) return;
     try {
       await deleteFiche(id);
+      showToast('Fiche supprimée');
       navigate('/base-connaissances');
     } catch (err) {
       console.error(err);
-      setErreur('Erreur lors de la suppression');
+      showToast('Erreur lors de la suppression', 'error');
     }
   };
 

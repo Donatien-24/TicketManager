@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getAllUtilisateurs } from '../api/utilisateurApi';
 import { Link } from 'react-router-dom';
+import { getUtilisateurConnecte } from '../api/authApi';
 
 function UtilisateurList() {
+  const utilisateur = getUtilisateurConnecte();
   const [utilisateurs, setUtilisateurs] = useState([]);
   const [recherche, setRecherche] = useState('');
   const [filtreRole, setFiltreRole] = useState('');
@@ -49,10 +51,11 @@ function UtilisateurList() {
   ];
 
   return (
-    <div style={{ padding: '20px' }}>
+    <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h2 style={{fontFamily: 'Inter',fontSize: '30px', marginBottom: '20px', color: '#02363a' }}>Utilisateurs</h2>
-        <Link to="/utilisateurs/nouveau">
+        <h1 style={{fontFamily: 'Inter',fontSize: '30px', marginBottom: '20px', color: '#02363a' }}>Utilisateurs</h1>
+        {utilisateur?.role === 'RESPONSABLE_IT' && (
+          <Link to="/utilisateurs/nouveau">
          <button style={{
             backgroundColor: '#02363a',
             color: 'white',
@@ -61,6 +64,7 @@ function UtilisateurList() {
             borderRadius: '8px'
           }}>+ Nouvel utilisateur</button>
         </Link>
+        )}
       </div>
 
       {erreur && <div className="gt-alert gt-alert-error">{erreur}</div>}

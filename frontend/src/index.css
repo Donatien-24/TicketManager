@@ -300,3 +300,8 @@ h1, h2, h3 { font-family: 'Manrope', sans-serif; }
   border-color: #3B6FE0;
   box-shadow: 0 0 0 3px rgba(59, 111, 224, 0.15);
 }
+
+@keyframes gt-toast-in {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
